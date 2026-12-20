@@ -152,7 +152,7 @@ const ROSTER = [
   { id: 'angel-vazquez',      name: 'Angel Vazquez' },
   { id: 'mychal-lett',        name: 'Mychal Lett', positions: ['LF'] },
   { id: 'chait-samuel',       name: 'Chait Samuel', positions: ['P'] },
-  { id: 'rey-alvarado',       name: 'Reyes Alvarado', positions: ['EH'] },
+  { id: 'rey-alvarado',       name: 'Reynaldo Alvarado', positions: ['EH'] },
   { id: 'deano-thompson',     name: 'Deano Thompson' },
   { id: 'jean-cruz',          name: 'Jean Cruz' },
   { id: 'anthony-torres',     name: 'Anthony Torres' },
@@ -355,7 +355,7 @@ const BOX = {
     }
   },
   '2026-12-20-g1': {
-    // Away. Lineup order as given. "Reyes" = Darlyn Reyes, "Alvarado" = Reyes Alvarado.
+    // Away. Lineup order as given. "Reyes" = Darlyn Reyes, "Alvarado" = Reynaldo Alvarado.
     batting: {
       'jenuel-velazquez':{ ab: 2, h: 1 },             // 4-3, 1B
       'mychal-lett':     { ab: 2 },                   // F8, 3U
