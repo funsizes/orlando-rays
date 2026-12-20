@@ -48,7 +48,14 @@ const GAMES = [
   { id: '2026-11-29-g2', date: '2026-11-29', num: 2, time: 'TBD', field: 'hoyo',
     opponent: 'Dodgers', home: false, score: { us: 23, them: 7 },
     line: { us: [0, 9, 9, 5], them: [0, 3, 4] },
-    notes: 'Mercy-rule win after 4 innings. Back-to-back 9-run innings in the 2nd and 3rd.' }
+    notes: 'Mercy-rule win after 4 innings. Back-to-back 9-run innings in the 2nd and 3rd.' },
+  { id: '2026-12-06-g1', date: '2026-12-06', num: 1, time: '9:00 AM', field: null,
+    opponent: 'Team Añejo', home: null, score: { us: 0, them: 6 },
+    notes: 'Manny Velázquez went the distance and kept it close until Añejo broke it open in the last inning.' },
+  { id: '2026-12-06-g2', date: '2026-12-06', num: 2, time: 'TBD', field: null,
+    opponent: 'Team Añejo', home: null, score: { us: 8, them: 11 },
+    line: { us: [3, 0, 0, 5, 0], them: [2, 0, 3, 6, 0] },
+    notes: 'Negee Harris hit an inside-the-park grand slam (4 RBI) in the 5-run 4th.' }
 ];
 
 // ─── OTHER LEAGUE RESULTS (games the Rays weren't in) ────────────────────────
@@ -242,6 +249,51 @@ const BOX = {
     pitching: {
       // Complete-game no-hitter. BB / SO not tracked.
       'chait-samuel':    { ip: '6.0', h: 0, r: 0, er: 0, dec: 'W' },
+    }
+  },
+  '2026-12-06-g1': {
+    // Lineup order as given. Subs listed right after the player they replaced. E# = reached on an error (AB, no hit).
+    batting: {
+      'omar-lugo':       { ab: 2, bb: 1 },                  // F7, E6, BB
+      'randy-rodriguez': { ab: 3, h: 1 },                   // F8, F10, 1B
+      'jean-cruz':       { ab: 3 },                         // F1, F8, 4-6 (FC)
+      'manny-velazquez': { pos: 'P', ab: 2, bb: 1 },        // BB, 6-4, 5-3
+      'albert-corniell': { ab: 3, h: 1, so: 1 },            // Kᴸ, E6, 1B
+      'george-castillo': { ab: 1, bb: 1 },                  // F1, BB
+      'deano-thompson':  { ab: 1, so: 1 },                  //   sub for Castillo: K
+      'luis-martinez':   { bb: 1 },                         // BB
+      'mychal-lett':     { ab: 2 },                         //   sub for Luis M: F1, 4-3
+      'luis-bueno':      { ab: 2 },                         // F8, F5
+      'alvaro-ascanio':  { ab: 2, so: 1 },                  // K, 5U
+      'negee-harris':    {},                                //   sub for Ascanio: no plate appearance
+      'jose-roa':        { ab: 2, so: 1 },                  // 5-3, K
+      'rey-alvarado':    { ab: 2 },                         // F3, F6
+    },
+    pitching: {
+      // Complete game. 6.0 IP assumed. ER = R (errors not tracked). H / BB / SO not tracked.
+      'manny-velazquez': { ip: '6.0', r: 6, er: 6, dec: 'L' },
+    }
+  },
+  '2026-12-06-g2': {
+    // Lineup order as given.
+    batting: {
+      'omar-lugo':       { ab: 2, bb: 1 },                          // BB, 4-3, F8
+      'mychal-lett':     { ab: 3, h: 2, '2b': 1 },                  // 4-3, 2B, 1B
+      'randy-rodriguez': { ab: 3, r: 1 },                           // E6, 1-3, 4-3
+      'akeem-fleming':   { ab: 2, r: 2, h: 1, bb: 1, rbi: 1 },      // 1B, 4-3, BB
+      'manny-velazquez': { ab: 2, h: 1, '2b': 1, bb: 1, rbi: 1 },   // BB, 4-3, 2B (RBI)
+      'jean-cruz':       { ab: 1, h: 1, bb: 1, rbi: 1 },            // BB, 1B (RBI)
+      'albert-corniell': { ab: 2, r: 1, rbi: 1 },                   // 4-3, FC (RBI)
+      'luis-martinez':   { pos: 'P', ab: 1, r: 1, h: 1, bb: 1 },    // BB, 1B
+      'luis-bueno':      { ab: 1, r: 1, h: 1, bb: 2 },              // BB, BB, 1B
+      'deano-thompson':  { ab: 2, r: 1, h: 1, rbi: 1 },             // F10, 1B (RBI)
+      'negee-harris':    { ab: 2, r: 1, h: 1, hr: 1, rbi: 4 },      // F8, inside-the-park grand slam
+    },
+    pitching: {
+      // ER = R (errors not tracked). H / BB / SO not tracked.
+      // Luis M: 1st and 2nd (2 R). Manny: 3rd to 5th (9 R); Añejo took the lead for good in the 3rd.
+      'luis-martinez':   { ip: '2.0', r: 2, er: 2 },
+      'manny-velazquez': { ip: '3.0', r: 9, er: 9, dec: 'L' },
     }
   },
   // '2026-11-22-g1': {
