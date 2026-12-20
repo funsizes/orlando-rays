@@ -53,17 +53,25 @@ const GAMES = [
     opponent: 'Team Añejo', home: null, score: { us: 0, them: 6 },
     notes: 'Manny Velázquez went the distance and kept it close until Añejo broke it open in the last inning.' },
   { id: '2026-12-06-g2', date: '2026-12-06', num: 2, time: 'TBD', field: null,
-    opponent: 'Team Añejo', home: null, score: { us: 8, them: 11 },
+    opponent: 'Team Añejo', home: false, score: { us: 8, them: 11 },
     line: { us: [3, 0, 0, 5, 0], them: [2, 0, 3, 6, 0] },
     notes: 'Negee Harris hit an inside-the-park grand slam (4 RBI) in the 5-run 4th.' },
   { id: '2026-12-13-g1', date: '2026-12-13', num: 1, time: '9:00 AM', field: null,
-    opponent: 'Venezuela Power', home: null, score: { us: 0, them: 7 },
+    opponent: 'Venezuela Power', home: false, score: { us: 0, them: 7 },
     line: { us: [0, 0, 0, 0], them: [3, 0, 0, 4] },
     notes: 'Lost by knockout in the 4th.' },
   { id: '2026-12-13-g2', date: '2026-12-13', num: 2, time: 'TBD', field: null,
-    opponent: 'Venezuela Power', home: null, score: { us: 7, them: 10 },
+    opponent: 'Venezuela Power', home: true, score: { us: 7, them: 10 },
     line: { us: [0, 1, 0, 0, 6, 0], them: [0, 7, 1, 0, 0, 2] },
-    notes: 'Six-run 5th tied it 7-7; Venezuela Power scored 2 in the 6th. Manny Velázquez went 3-for-3.' }
+    notes: 'Six-run 5th tied it 7-7; Venezuela Power scored 2 in the 6th. Manny Velázquez went 3-for-3.' },
+  { id: '2026-12-20-g1', date: '2026-12-20', num: 1, time: '9:00 AM', field: null,
+    opponent: 'Los Brechones', home: false, score: { us: 0, them: 8 },
+    line: { us: [0, 0, 0, 0, 0, 0], them: [4, 0, 0, 4, 0, 'X'] },
+    notes: 'Luis Martínez went 2-for-2.' },
+  { id: '2026-12-20-g2', date: '2026-12-20', num: 2, time: 'TBD', field: null,
+    opponent: 'Los Brechones', home: true, score: { us: 3, them: 2 },
+    line: { us: [2, 0, 0, 0, 0, 0, 1], them: [0, 0, 0, 0, 2, 0, 0] },
+    notes: 'Walk-off win in the 7th (extra innings). Ramesh (Chait) went the distance.' }
 ];
 
 // ─── OTHER LEAGUE RESULTS (games the Rays weren't in) ────────────────────────
@@ -344,6 +352,45 @@ const BOX = {
     pitching: {
       // Complete game. ER = R. H / BB / SO not tracked.
       'manny-velazquez': { ip: '6.0', r: 10, er: 10, dec: 'L' },
+    }
+  },
+  '2026-12-20-g1': {
+    // Away. Lineup order as given. "Reyes" = Derlyn Reyes, "Alvarado" = Rey Alvarado.
+    batting: {
+      'jenuel-velazquez':{ ab: 2, h: 1 },             // 4-3, 1B
+      'mychal-lett':     { ab: 2 },                   // F8, 3U
+      'randy-rodriguez': { ab: 2 },                   // F7, 6-3
+      'anthony-torres':  { ab: 1, bb: 1 },            // BB, F7
+      'manny-velazquez': { pos: 'P', ab: 2 },         // F7, F4
+      'derlyn-reyes':    { ab: 2 },                   // 3-4-3 DP, F7
+      'luis-martinez':   { ab: 2, h: 2 },             // 1B, 1B
+      'luis-bueno':      { ab: 2 },                   // F8, F7
+      'ray-peralta':     { ab: 2, h: 1 },             // L7, 1B
+      'rey-alvarado':    { ab: 2, h: 1 },             // L7, 1B
+      'omar-lugo':       { ab: 1 },                   // 4-3
+    },
+    pitching: {
+      // Brechones were home, so no bottom of the 6th. ER = R. H / BB / SO not tracked.
+      'manny-velazquez': { ip: '5.0', r: 8, er: 8, dec: 'L' },
+    }
+  },
+  '2026-12-20-g2': {
+    // Home, walk-off in the 7th. Lineup order as given.
+    batting: {
+      'jenuel-velazquez':{ ab: 3, r: 1, h: 1 },                 // 1B, F9, F7
+      'anthony-torres':  { ab: 3, h: 1 },                       // F7, 1B, 5-3
+      'randy-rodriguez': { ab: 3, h: 1, '2b': 1, rbi: 1 },      // 2B, F8, 5-3
+      'mychal-lett':     { ab: 2, bb: 1 },                      // F5, L3, BB
+      'luis-martinez':   { ab: 3, h: 1 },                       // 1B, 5-3, F9
+      'negee-harris':    { ab: 3, h: 1, rbi: 1 },               // 1B, 5-3, F9
+      'ray-peralta':     { ab: 2, bb: 1 },                      // 5U, F10, BB
+      'derlyn-reyes':    { ab: 3, so: 1 },                      // 3U, K, 6-3
+      'rey-alvarado':    { ab: 2, h: 1, bb: 1 },                // BB, 1B, F8
+      'omar-lugo':       { ab: 3, h: 1, rbi: 1 },               // F10, F10, 1B
+    },
+    pitching: {
+      // Complete game, 7 innings (extras). ER = R. H / BB / SO not tracked.
+      'chait-samuel':    { ip: '7.0', r: 2, er: 2, dec: 'W' },
     }
   },
   // '2026-11-22-g1': {
