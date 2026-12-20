@@ -20,7 +20,7 @@ const LEAGUE = {
   // All 9 teams (from the league's Nov 22 graphic)
   teams: [
     'Orlando Rays', 'Cleveland', 'Los Brechones', 'Team Buffalo', 'Los Vengadores',
-    'Team Añejo', 'Team Panas', 'Dodgers', 'Altamira'
+    'Team Añejo', 'Team Panas', 'Dodgers', 'Altamira', 'Venezuela Power'
   ]
 };
 
@@ -55,7 +55,15 @@ const GAMES = [
   { id: '2026-12-06-g2', date: '2026-12-06', num: 2, time: 'TBD', field: null,
     opponent: 'Team Añejo', home: null, score: { us: 8, them: 11 },
     line: { us: [3, 0, 0, 5, 0], them: [2, 0, 3, 6, 0] },
-    notes: 'Negee Harris hit an inside-the-park grand slam (4 RBI) in the 5-run 4th.' }
+    notes: 'Negee Harris hit an inside-the-park grand slam (4 RBI) in the 5-run 4th.' },
+  { id: '2026-12-13-g1', date: '2026-12-13', num: 1, time: '9:00 AM', field: null,
+    opponent: 'Venezuela Power', home: null, score: { us: 0, them: 7 },
+    line: { us: [0, 0, 0, 0], them: [3, 0, 0, 4] },
+    notes: 'Lost by knockout in the 4th.' },
+  { id: '2026-12-13-g2', date: '2026-12-13', num: 2, time: 'TBD', field: null,
+    opponent: 'Venezuela Power', home: null, score: { us: 7, them: 10 },
+    line: { us: [0, 1, 0, 0, 6, 0], them: [0, 7, 1, 0, 0, 2] },
+    notes: 'Six-run 5th tied it 7-7; Venezuela Power scored 2 in the 6th. Manny Velázquez went 3-for-3.' }
 ];
 
 // ─── OTHER LEAGUE RESULTS (games the Rays weren't in) ────────────────────────
@@ -148,6 +156,7 @@ const ROSTER = [
   { id: 'jorge-suarez',       name: 'Jorge Suárez' },
   { id: 'akeem-fleming',      name: 'Akeem Fleming' },
   { id: 'negee-harris',       name: 'Negee Harris', positions: ['1B'] },
+  { id: 'jenuel-velazquez',   name: 'Jenuel Velázquez' },
 ];
 
 // ─── BOX SCORES ──────────────────────────────────────────────────────────────
@@ -294,6 +303,47 @@ const BOX = {
       // Luis M: 1st and 2nd (2 R). Manny: 3rd to 5th (9 R); Añejo took the lead for good in the 3rd.
       'luis-martinez':   { ip: '2.0', r: 2, er: 2 },
       'manny-velazquez': { ip: '3.0', r: 9, er: 9, dec: 'L' },
+    }
+  },
+  '2026-12-13-g1': {
+    // Lineup order as given.
+    batting: {
+      'jenuel-velazquez':{ ab: 1, bb: 1 },                 // 6-3, BB
+      'omar-lugo':       { ab: 2, so: 1 },                 // K, FC6
+      'randy-rodriguez': { ab: 2 },                        // F8, 6U-3
+      'manny-velazquez': { pos: 'P', ab: 2, so: 1 },       // F6, K
+      'anthony-torres':  { ab: 1 },                        // 5-3
+      'luis-martinez':   { ab: 1 },                        // F4
+      'marvin-ramos':    { ab: 1, h: 1 },                  // 1B
+      'luis-bueno':      { ab: 1, h: 1 },                  // 1B
+      'rey-alvarado':    { ab: 1 },                        // FC
+      'alvaro-ascanio':  { ab: 1 },                        // F6
+      'jean-cruz':       {},                               //   sub: no plate appearance
+      'jose-roa':        {},                               //   sub: no plate appearance
+    },
+    pitching: {
+      // 4.0 IP assumed (knockout in the 4th). ER = R. H / BB / SO not tracked.
+      'manny-velazquez': { ip: '4.0', r: 7, er: 7, dec: 'L' },
+    }
+  },
+  '2026-12-13-g2': {
+    // Lineup order as given. L10 = lineout to the 4th outfielder.
+    batting: {
+      'jenuel-velazquez':{ ab: 3, r: 1, h: 1, rbi: 1 },               // F8, F10, 1B (RBI)
+      'marvin-ramos':    { ab: 2, h: 1, '2b': 1, bb: 1 },              // F8, 2B, BB
+      'randy-rodriguez': { ab: 2, bb: 1 },                             // 6-3, E8, BB
+      'manny-velazquez': { pos: 'P', ab: 3, r: 1, h: 3, rbi: 1 },      // 1B, 1B, 1B
+      'anthony-torres':  { ab: 3, h: 1, '2b': 1, rbi: 2 },             // F10, F3, 2B (2 RBI)
+      'albert-corniell': { ab: 2, bb: 1 },                             // 5-3, BB, F2
+      'jean-cruz':       { ab: 2, h: 1, bb: 1 },                       // BB, L10, 1B
+      'luis-bueno':      { ab: 2, h: 2, bb: 1 },                       // 1B, BB, 1B
+      'rey-alvarado':    { ab: 2, r: 1, h: 2, bb: 1, rbi: 1 },         // BB, 1B, 1B
+      'jose-roa':        { ab: 3, r: 1, h: 1, rbi: 2 },                // FC4, 1B, FC4
+      'omar-lugo':       { ab: 2, r: 1, h: 1, '3b': 1, rbi: 2 },       // L6, 3B (2 RBI)
+    },
+    pitching: {
+      // Complete game. ER = R. H / BB / SO not tracked.
+      'manny-velazquez': { ip: '6.0', r: 10, er: 10, dec: 'L' },
     }
   },
   // '2026-11-22-g1': {
