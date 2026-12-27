@@ -433,9 +433,10 @@ const BOX = {
       'luis-bueno':      { ab: 1, so: 1 },                   // K
     },
     pitching: {
-      // Innings not known yet, so ip and er are left out (keeps this game out of his ERA).
-      // Once known, add e.g. ip: '3.0', er: 12.
-      'manny-velazquez': { r: 12, dec: 'L' },
+      // 12 runs between them; the split isn't known yet, so r/er are left out (keeps this game out of ERA).
+      // Once known, add r and er to each line. L to Manny assumed.
+      'manny-velazquez': { ip: '2.0', dec: 'L' },
+      'limbito':         { ip: '1.0' },
     }
   },
   // '2026-11-22-g1': {
