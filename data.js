@@ -71,7 +71,14 @@ const GAMES = [
   { id: '2026-12-20-g2', date: '2026-12-20', num: 2, time: 'TBD', field: null,
     opponent: 'Los Brechones', home: true, score: { us: 3, them: 2 },
     line: { us: [2, 0, 0, 0, 0, 0, 1], them: [0, 0, 0, 0, 2, 0, 0] },
-    notes: 'Walk-off win in the 7th (extra innings). Ramesh (Chait) went the distance.' }
+    notes: 'Walk-off win in the 7th (extra innings). Ramesh (Chait) went the distance.' },
+  { id: '2026-12-27-g1', date: '2026-12-27', num: 1, time: '9:00 AM', field: null,
+    opponent: 'Team Buffalo', home: true, score: { us: 6, them: 2 },
+    line: { us: [4, 0, 0, 1, 1, 'X'], them: [0, 1, 0, 0, 0, 1] },
+    notes: 'Four-run 1st. Limbito got the win; Anthony Torres (triple, 2 RBI) and Deano Thompson each went 3-for-3.' },
+  { id: '2026-12-27-g2', date: '2026-12-27', num: 2, time: 'TBD', field: null,
+    opponent: 'Team Buffalo', home: null, score: { us: 2, them: 12 },
+    notes: 'Both Rays runs came in the 1st inning.' }
 ];
 
 // ─── OTHER LEAGUE RESULTS (games the Rays weren't in) ────────────────────────
@@ -165,6 +172,7 @@ const ROSTER = [
   { id: 'akeem-fleming',      name: 'Akeem Fleming' },
   { id: 'negee-harris',       name: 'Negee Harris', positions: ['1B'] },
   { id: 'jenuel-velazquez',   name: 'Jenuel Velázquez' },
+  { id: 'limbito',            name: 'Limbito', positions: ['P'] },   // nickname; real name not known yet
 ];
 
 // ─── BOX SCORES ──────────────────────────────────────────────────────────────
@@ -391,6 +399,43 @@ const BOX = {
     pitching: {
       // Complete game, 7 innings (extras). ER = R. H / BB / SO not tracked.
       'chait-samuel':    { ip: '7.0', r: 2, er: 2, dec: 'W' },
+    }
+  },
+  '2026-12-27-g1': {
+    // Home. Lineup order as given.
+    batting: {
+      'jenuel-velazquez':{ ab: 3, r: 2, h: 1, bb: 1 },                  // 1B, F9, BB, F9
+      'anthony-torres':  { ab: 3, r: 1, h: 3, '3b': 1, rbi: 2 },        // 3B (2 RBI), 1B, 1B
+      'manny-velazquez': { ab: 1, bb: 1, sf: 1, rbi: 1 },               // SF8 (RBI), F7, BB
+      'rey-alvarado':    { ab: 2, r: 1, bb: 1 },                        // BB, 4-3, F8
+      'luis-martinez':   { ab: 2, r: 1, h: 2, bb: 1, rbi: 1 },          // 1B, BB, 1B
+      'deano-thompson':  { ab: 3, h: 3 },                               // 1B, 1B, 1B
+      'derlyn-reyes':    { ab: 2, sf: 1, rbi: 1 },                      // SF8 (RBI), 5-4-3 DP, PO (popout)
+      'alvaro-ascanio':  { ab: 2, h: 1, bb: 1, rbi: 1 },                // BB, 5-3, 1B (RBI)
+      'luis-bueno':      { ab: 3, so: 3 },                              // K, Kᴸ, Kᴸ
+    },
+    pitching: {
+      // Complete game, 6.0 IP assumed. ER = R. H / BB / SO not tracked.
+      'limbito':         { ip: '6.0', r: 2, er: 2, dec: 'W' },
+    }
+  },
+  '2026-12-27-g2': {
+    // Lineup order as given.
+    batting: {
+      'jenuel-velazquez':{ ab: 2, r: 1, h: 1 },              // 1B, 3U
+      'anthony-torres':  { ab: 2 },                          // F10, F4
+      'manny-velazquez': { pos: 'P', ab: 1, r: 1, h: 1, rbi: 1 }, // 1B (RBI)
+      'rey-alvarado':    { ab: 1, h: 1 },                    // 1B
+      'luis-martinez':   { ab: 1, h: 1, rbi: 1 },            // 1B (RBI)
+      'deano-thompson':  { ab: 1 },                          // F8
+      'mychal-lett':     { ab: 1 },                          // F9
+      'omar-lugo':       { ab: 1 },                          // F10
+      'luis-bueno':      { ab: 1, so: 1 },                   // K
+    },
+    pitching: {
+      // Innings not known yet, so ip and er are left out (keeps this game out of his ERA).
+      // Once known, add e.g. ip: '3.0', er: 12.
+      'manny-velazquez': { r: 12, dec: 'L' },
     }
   },
   // '2026-11-22-g1': {

@@ -562,7 +562,7 @@ function renderGame(id) {
       <thead><tr><th class="l">Pitcher</th><th>IP</th><th>H</th><th>R</th><th>ER</th><th>BB</th><th>SO</th></tr></thead>
       <tbody>${pitEntries.map(([pid, s]) => {
         const v = k => gv(s, k);
-        return `<tr><td class="l name">${playerLink(pid)}${s.dec ? ` <span class="tag">${esc(s.dec)}</span>` : ''}</td><td>${outsToIp(ipToOuts(s.ip))}</td><td>${v('h')}</td><td>${v('r')}</td><td>${v('er')}</td><td>${v('bb')}</td><td>${v('so')}</td></tr>`;
+        return `<tr><td class="l name">${playerLink(pid)}${s.dec ? ` <span class="tag">${esc(s.dec)}</span>` : ''}</td><td>${s.ip == null ? '—' : outsToIp(ipToOuts(s.ip))}</td><td>${v('h')}</td><td>${v('r')}</td><td>${v('er')}</td><td>${v('bb')}</td><td>${v('so')}</td></tr>`;
       }).join('')}</tbody>
     </table></div>`;
 
@@ -678,7 +678,7 @@ function renderPlayer(pid) {
         <thead><tr><th class="l">Game</th><th>DEC</th><th>IP</th><th>H</th><th>R</th><th>ER</th><th>BB</th><th>SO</th></tr></thead>
         <tbody>${pitLog.map(g => {
           const s = BOX[g.id].pitching[pid], v = k => gv(s, k);
-          return `<tr><td class="l"><a href="#game/${g.id}">${fmtShort(g.date)}${gameLabel(g) ? ' G' + (g.num || 1) : ''} ${vsLabel(g)}</a></td><td>${esc(s.dec || '')}</td><td>${outsToIp(ipToOuts(s.ip))}</td><td>${v('h')}</td><td>${v('r')}</td><td>${v('er')}</td><td>${v('bb')}</td><td>${v('so')}</td></tr>`;
+          return `<tr><td class="l"><a href="#game/${g.id}">${fmtShort(g.date)}${gameLabel(g) ? ' G' + (g.num || 1) : ''} ${vsLabel(g)}</a></td><td>${esc(s.dec || '')}</td><td>${s.ip == null ? '—' : outsToIp(ipToOuts(s.ip))}</td><td>${v('h')}</td><td>${v('r')}</td><td>${v('er')}</td><td>${v('bb')}</td><td>${v('so')}</td></tr>`;
         }).join('')}</tbody>
       </table></div>` : ''}
 
