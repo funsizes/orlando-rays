@@ -75,7 +75,7 @@ const GAMES = [
   { id: '2026-12-27-g1', date: '2026-12-27', num: 1, time: '9:00 AM', field: null,
     opponent: 'Team Buffalo', home: true, score: { us: 6, them: 2 },
     line: { us: [4, 0, 0, 1, 1, 'X'], them: [0, 1, 0, 0, 0, 1] },
-    notes: 'Four-run 1st. Limbito got the win; Anthony Torres (triple, 2 RBI) and Deano Thompson each went 3-for-3.' },
+    notes: 'Four-run 1st. Ramesh (Chait) got the win; Anthony Torres (triple, 2 RBI) and Deano Thompson each went 3-for-3.' },
   { id: '2026-12-27-g2', date: '2026-12-27', num: 2, time: 'TBD', field: null,
     opponent: 'Team Buffalo', home: null, score: { us: 2, them: 12 },
     notes: 'Both Rays runs came in the 1st inning.' }
@@ -416,7 +416,7 @@ const BOX = {
     },
     pitching: {
       // Complete game, 6.0 IP assumed. ER = R. H / BB / SO not tracked.
-      'limbito':         { ip: '6.0', r: 2, er: 2, dec: 'W' },
+      'chait-samuel':    { ip: '6.0', r: 2, er: 2, dec: 'W' },
     }
   },
   '2026-12-27-g2': {
